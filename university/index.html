@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>示範科技大學 Demo University of Technology</title>
+<style>
+:root{--bg:#f5f7fb;--surface:#fff;--text:#1a2233;--muted:#5d6879;--brand:#0a3a7a;--accent:#e8a317;--brand2:#1d63c9;--line:#dfe5ee;--on:#fff;--soft:#eaf1fb}
+@media (prefers-color-scheme: dark){:root{--bg:#0f141c;--surface:#171f2b;--text:#e7ecf3;--muted:#a1adbd;--brand:#4f8ff0;--accent:#f0b43c;--brand2:#7fb0ff;--line:#283244;--on:#0b1220;--soft:#1c2838}}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+a{color:var(--brand2);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:20px}
+.demo{background:#fff4ce;color:#5c4400;text-align:center;font-size:13px;padding-block:5px}
+.util{background:var(--brand);color:var(--on);font-size:13px}
+.util .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-block:6px;flex-wrap:wrap}
+.util a{color:var(--on);margin-inline-start:14px}
+.util button{background:transparent;color:var(--on);border:1px solid currentColor;border-radius:4px;padding:1px 8px;cursor:pointer;font:inherit}
+header.main{background:var(--surface);border-block-end:1px solid var(--line);position:sticky;inset-block-start:0;z-index:20}
+header.main .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--text)}
+.seal{inline-size:46px;block-size:46px;border-radius:50%;background:var(--brand);color:var(--on);display:grid;place-items:center;font-weight:800;font-size:18px;border:3px solid var(--accent)}
+.brand b{display:block;font-size:20px;letter-spacing:2px}
+.brand small{color:var(--muted);font-size:11px;letter-spacing:.5px}
+nav.menu ul{list-style:none;display:flex;gap:4px;margin:0;padding:0}
+nav.menu li{position:relative}
+nav.menu > ul > li > a{display:block;padding:10px 12px;color:var(--text);font-weight:600;border-radius:6px}
+nav.menu > ul > li > a:hover{background:var(--soft);text-decoration:none}
+nav.menu .sub{display:none;position:absolute;inset-inline-start:0;inset-block-start:100%;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.12);min-inline-size:180px;padding:6px;flex-direction:column}
+nav.menu li:hover .sub,nav.menu li:focus-within .sub{display:flex}
+nav.menu .sub a{padding:8px 10px;color:var(--text);border-radius:4px}
+nav.menu .sub a:hover{background:var(--soft)}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:18px;color:var(--text);cursor:pointer}
+@media (max-width:900px){.burger{display:block}nav.menu{display:none;position:absolute;inset-inline:0;inset-block-start:100%;background:var(--surface);border-block-end:1px solid var(--line)}nav.menu.open{display:block}nav.menu ul{flex-direction:column;padding:8px 20px}nav.menu .sub{position:static;display:flex;box-shadow:none;border:0;padding-inline-start:16px}}
+.hero{position:relative;overflow:hidden;color:#fff;min-block-size:380px}
+.slide{position:absolute;inset:0;display:flex;align-items:center;opacity:0;transition:opacity .8s}
+.slide.on{opacity:1;position:relative}
+.slide .wrap{inline-size:100%}
+.slide h1{font-size:clamp(26px,4vw,42px);margin:0 0 10px;max-inline-size:720px}
+.slide p{max-inline-size:620px;margin:0 0 18px;opacity:.95}
+.s1{background:linear-gradient(120deg,#0a3a7a,#1d63c9 60%,#3aa0e8)}
+.s2{background:linear-gradient(120deg,#5b2a86,#9d4edd 60%,#c77dff)}
+.s3{background:linear-gradient(120deg,#0f5132,#198754 60%,#5cc98a)}
+.cta{display:inline-block;background:var(--accent);color:#1a1a1a;font-weight:700;padding:10px 22px;border-radius:999px}
+.dots{position:absolute;inset-block-end:16px;inset-inline:0;display:flex;justify-content:center;gap:8px}
+.dots button{inline-size:11px;block-size:11px;border-radius:50%;border:0;background:rgba(255,255,255,.5);cursor:pointer;padding:0}
+.dots button.on{background:#fff}
+.quick{margin-block-start:-36px;position:relative;z-index:5}
+.quick .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+@media (max-width:900px){.quick .grid{grid-template-columns:repeat(3,1fr)}}
+.quick a{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 8px;text-align:center;color:var(--text);box-shadow:0 4px 14px rgba(0,0,0,.06);font-weight:600}
+.quick a span{display:block;font-size:26px}
+.quick a:hover{border-color:var(--brand2);text-decoration:none}
+section{padding-block:40px}
+.hd{display:flex;justify-content:space-between;align-items:end;margin-block-end:16px;gap:10px;flex-wrap:wrap}
+.hd h2{margin:0;font-size:24px;border-inline-start:6px solid var(--accent);padding-inline-start:12px}
+.two{display:grid;grid-template-columns:3fr 2fr;gap:24px}
+@media (max-width:900px){.two{grid-template-columns:1fr}}
+.news{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media (max-width:600px){.news{grid-template-columns:1fr}}
+.nc{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.nc .img{block-size:110px;display:grid;place-items:center;font-size:40px;color:#fff}
+.nc .bd{padding:12px 14px}
+.nc .bd small{color:var(--muted)}
+.nc h3{font-size:16px;margin:4px 0 0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-block-end:10px}
+.tabs button{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:4px 12px;cursor:pointer;font:inherit;font-size:14px}
+.tabs button.on{background:var(--brand);color:var(--on);border-color:var(--brand)}
+.list{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.list li{display:flex;gap:10px;padding:11px 14px;border-block-end:1px solid var(--line);align-items:baseline}
+.list li:last-child{border-block-end:0}
+.date{color:var(--muted);font-variant-numeric:tabular-nums;min-inline-size:48px;font-size:14px}
+.tag{font-size:12px;padding:1px 8px;border-radius:4px;background:var(--soft);color:var(--brand2);white-space:nowrap}
+.new{color:#d13438;font-size:12px;font-weight:700}
+.events{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media (max-width:900px){.events{grid-template-columns:repeat(2,1fr)}}
+.ev{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;gap:14px}
+.ev .d{background:var(--brand);color:var(--on);border-radius:10px;text-align:center;padding:6px 10px;min-inline-size:58px;line-height:1.2}
+.ev .d b{display:block;font-size:22px}
+.colleges{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.col{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.col h3{margin:0 0 8px;font-size:17px;color:var(--brand2)}
+.col ul{margin:0;padding-inline-start:18px;color:var(--muted);font-size:14px}
+.search{padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);font:inherit;min-inline-size:240px}
+.stats{background:var(--brand);color:var(--on)}
+.stats .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center}
+@media (max-width:700px){.stats .grid{grid-template-columns:repeat(2,1fr)}}
+.stats b{display:block;font-size:34px;color:var(--accent)}
+footer{background:#0b1a33;color:#c9d3e3;font-size:14px;padding-block:32px}
+footer .grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:20px}
+@media (max-width:800px){footer .grid{grid-template-columns:1fr 1fr}}
+footer h4{color:#fff;margin:0 0 8px}
+footer a{color:#c9d3e3;display:block}
+.copy{border-block-start:1px solid #24375a;margin-block-start:20px;padding-block-start:14px;font-size:12px;color:#8ea0bd}
+.totop{position:fixed;inset-inline-end:18px;inset-block-end:18px;background:var(--brand);color:var(--on);border:0;border-radius:50%;inline-size:44px;block-size:44px;font-size:20px;cursor:pointer;display:none}
+</style>
+</head>
+<body>
+<div class="demo">⚠ 本網站為「大學官網改版」功能展示，校名、新聞與數據皆為虛構示範資料</div>
+<div class="util"><div class="wrap">
+  <div>身分入口：<a href="#">訪客</a><a href="#">新生</a><a href="#">在校生</a><a href="#">教職員</a><a href="#">校友</a></div>
+  <div><a href="#">網站導覽</a><a href="#">行事曆</a><a href="#">交通資訊</a><button id="lang" type="button">EN</button></div>
+</div></div>
+<header class="main"><div class="wrap">
+  <a class="brand" href="#"><span class="seal">示</span><span><b data-zh="示範科技大學" data-en="Demo Univ. of Tech.">示範科技大學</b><small>DEMO UNIVERSITY OF TECHNOLOGY</small></span></a>
+  <button class="burger" id="burger" type="button" aria-label="開啟選單">☰</button>
+  <nav class="menu" id="menu" aria-label="主選單"><ul>
+    <li><a href="#" data-zh="關於本校" data-en="About">關於本校</a><div class="sub"><a href="#">校長的話</a><a href="#">校史沿革</a><a href="#">組織架構</a><a href="#">校園地圖</a></div></li>
+    <li><a href="#colleges" data-zh="學術單位" data-en="Academics">學術單位</a><div class="sub"><a href="#colleges">工程學院</a><a href="#colleges">商管學院</a><a href="#colleges">數位設計學院</a><a href="#colleges">人文社會學院</a></div></li>
+    <li><a href="#" data-zh="行政單位" data-en="Offices">行政單位</a><div class="sub"><a href="#">教務處</a><a href="#">學務處</a><a href="#">總務處</a><a href="#">研發處</a><a href="#">國際處</a></div></li>
+    <li><a href="#" data-zh="招生資訊" data-en="Admissions">招生資訊</a><div class="sub"><a href="#">大學部</a><a href="#">碩博士班</a><a href="#">在職專班</a><a href="#">國際學生</a></div></li>
+    <li><a href="#" data-zh="研究產學" data-en="Research">研究產學</a><div class="sub"><a href="#">研究中心</a><a href="#">產學合作</a><a href="#">技術移轉</a></div></li>
+    <li><a href="#" data-zh="公開資訊" data-en="Disclosure">公開資訊</a><div class="sub"><a href="#">校務資訊公開</a><a href="#">財務資訊</a><a href="#">個資保護</a></div></li>
+  </ul></nav>
+</div></header>
+
+<div class="hero" id="hero">
+  <div class="slide s1 on"><div class="wrap"><h1>AI × 實作，打造未來產業人才</h1><p>跨院系 AI 學程全面啟動，結合企業真實題目，讓學生在學期間就累積實戰經驗。</p><a class="cta" href="#">了解 AI 學程</a></div></div>
+  <div class="slide s2"><div class="wrap"><h1>117 學年度招生開跑</h1><p>大學部、碩博士班與在職專班同步受理，線上報名、進度查詢一次完成。</p><a class="cta" href="#">立即報名</a></div></div>
+  <div class="slide s3"><div class="wrap"><h1>綠色永續校園</h1><p>全校太陽能與智慧節能系統上線，年減碳量持續提升，打造永續學習環境。</p><a class="cta" href="#">永續成果</a></div></div>
+  <div class="dots" id="dots"></div>
+</div>
+
+<div class="wrap quick"><div class="grid">
+  <a href="#"><span>🎓</span>招生專區</a><a href="#"><span>📅</span>校園行事曆</a><a href="#"><span>📚</span>圖書館</a><a href="#"><span>💻</span>校務系統</a><a href="#"><span>✉️</span>校園信箱</a><a href="#"><span>🚌</span>交通資訊</a>
+</div></div>
+
+<main>
+<section><div class="wrap two">
+  <div>
+    <div class="hd"><h2>校園新聞</h2><a href="#">更多新聞 ›</a></div>
+    <div class="news">
+      <article class="nc"><div class="img" style="background:#1d63c9">🤖</div><div class="bd"><small>2026-11-27</small><h3>本校團隊獲全國智慧製造競賽首獎</h3></div></article>
+      <article class="nc"><div class="img" style="background:#9d4edd">🎨</div><div class="bd"><small>2026-11-24</small><h3>數位設計學院學生作品入圍國際設計大獎</h3></div></article>
+      <article class="nc"><div class="img" style="background:#198754">🤝</div><div class="bd"><small>2026-11-20</small><h3>與在地半導體企業簽署產學聯盟合作備忘錄</h3></div></article>
+      <article class="nc"><div class="img" style="background:#e8a317">🏃</div><div class="bd"><small>2026-11-15</small><h3>校慶運動會熱鬧登場，師生校友齊聚同歡</h3></div></article>
+    </div>
+  </div>
+  <div>
+    <div class="hd"><h2>公告訊息</h2><a href="#">更多公告 ›</a></div>
+    <div class="tabs" id="tabs"></div>
+    <ul class="list" id="notices"></ul>
+  </div>
+</div></section>
+
+<section style="padding-block-start:0"><div class="wrap">
+  <div class="hd"><h2>近期校園活動</h2><a href="#">完整行事曆 ›</a></div>
+  <div class="events">
+    <div class="ev"><div class="d">12月<b>02</b></div><div><b>產學合作成果發表會</b><br><small>國際會議廳</small></div></div>
+    <div class="ev"><div class="d">12月<b>05</b></div><div><b>社團評鑑暨頒獎典禮</b><br><small>學生活動中心</small></div></div>
+    <div class="ev"><div class="d">12月<b>10</b></div><div><b>企業徵才博覽會</b><br><small>體育館</small></div></div>
+    <div class="ev"><div class="d">12月<b>18</b></div><div><b>期末音樂會</b><br><small>演藝廳</small></div></div>
+  </div>
+</div></section>
+
+<section class="stats"><div class="wrap grid">
+  <div><b data-n="4">0</b>個學院</div><div><b data-n="28">0</b>個系所學程</div><div><b data-n="16000">0</b>位在校生</div><div><b data-n="96">0</b>% 畢業生就業率</div>
+</div></section>
+
+<section id="colleges"><div class="wrap">
+  <div class="hd"><h2>學術單位</h2><input class="search" id="q" type="search" placeholder="搜尋系所，例如：資訊、設計" aria-label="搜尋系所"></div>
+  <div class="colleges" id="cols"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="grid">
+    <div><h4>示範科技大學</h4>（示範地址）000 示範市示範區大學路 1 號<br>總機：(00) 0000-0000<br>開車訪客請依校園地圖指示進入</div>
+    <div><h4>快速連結</h4><a href="#">校務資訊公開</a><a href="#">個資保護專區</a><a href="#">緊急聯絡電話</a></div>
+    <div><h4>服務</h4><a href="#">校園信箱</a><a href="#">校務系統</a><a href="#">圖書館</a></div>
+    <div><h4>聯絡我們</h4><a href="#">意見信箱</a><a href="#">網站導覽</a><a href="#">隱私權政策</a></div>
+  </div>
+  <div class="copy">© 2026 示範科技大學（虛構示範）· 本網站僅供功能展示</div>
+</div></footer>
+<button class="totop" id="totop" type="button" aria-label="回到頂端">↑</button>
+
+<script>
+(function(){
+  // 輪播
+  var slides=document.querySelectorAll('.slide'),dots=document.getElementById('dots'),cur=0,timer;
+  slides.forEach(function(_,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','第'+(i+1)+'張');b.addEventListener('click',function(){go(i);restart();});dots.appendChild(b);});
+  function go(i){slides[cur].classList.remove('on');dots.children[cur].classList.remove('on');cur=i;slides[cur].classList.add('on');dots.children[cur].classList.add('on');}
+  function restart(){clearInterval(timer);timer=setInterval(function(){go((cur+1)%slides.length);},5000);}
+  go(0);restart();
+  // 公告分類
+  var notices=[
+    ['11/29','招生','117 學年度碩士班甄試錄取名單公告',1],['11/28','行政','寒假期間行政單位上班時間調整',1],
+    ['11/27','學術','本學期期末考試時程與注意事項',0],['11/26','徵才','資訊中心誠徵專案工程師 1 名',0],
+    ['11/25','活動','AI 創意實作挑戰賽開放報名',0],['11/24','工讀','圖書館寒假工讀生招募',0],
+    ['11/22','新生','新生健康檢查補檢通知',0],['11/20','行政','提醒：慎防假冒本校名義之詐騙電話',0]];
+  var cats=['全部','行政','學術','招生','活動','徵才','工讀','新生'],tabs=document.getElementById('tabs'),ul=document.getElementById('notices');
+  function render(c){ul.innerHTML='';notices.filter(function(n){return c==='全部'||n[1]===c;}).forEach(function(n){var li=document.createElement('li');li.innerHTML='<span class="date">'+n[0]+'</span><span class="tag">'+n[1]+'</span><a href="#">'+n[2]+'</a>'+(n[3]?' <span class="new">NEW</span>':'');ul.appendChild(li);});
+    if(!ul.children.length){ul.innerHTML='<li>此分類目前沒有公告</li>';}
+    Array.prototype.forEach.call(tabs.children,function(b){b.classList.toggle('on',b.textContent===c);});}
+  cats.forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c;b.addEventListener('click',function(){render(c);});tabs.appendChild(b);});
+  render('全部');
+  // 學院系所＋搜尋
+  var colleges=[['工程學院',['機械工程系','電機工程系','電子工程系','資訊工程系','化學工程系','智慧製造學程']],
+    ['商管學院',['企業管理系','財務金融系','資訊管理系','國際企業系','行銷與流通管理系']],
+    ['數位設計學院',['視覺傳達設計系','多媒體與遊戲設計系','創意產品設計系','數位內容學程']],
+    ['人文社會學院',['應用英語系','應用日語系','幼兒保育系','社會工作學程']]];
+  var box=document.getElementById('cols'),q=document.getElementById('q');
+  function cols(k){box.innerHTML='';colleges.forEach(function(c){var d=c[1].filter(function(x){return !k||x.indexOf(k)>=0||c[0].indexOf(k)>=0;});if(!d.length)return;
+    var el=document.createElement('div');el.className='col';el.innerHTML='<h3>'+c[0]+'</h3><ul>'+d.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>';box.appendChild(el);});
+    if(!box.children.length){box.innerHTML='<p>找不到符合的系所</p>';}}
+  q.addEventListener('input',function(){cols(q.value.trim());});cols('');
+  // 數字動畫
+  var done=false,st=document.querySelector('.stats');
+  function count(){if(done)return;var r=st.getBoundingClientRect();if(r.top<innerHeight){done=true;document.querySelectorAll('[data-n]').forEach(function(e){var n=+e.dataset.n,t=0,s=Math.ceil(n/60);var iv=setInterval(function(){t=Math.min(n,t+s);e.textContent=t.toLocaleString();if(t>=n)clearInterval(iv);},20);});}}
+  // 回頂端、選單、語言
+  var top=document.getElementById('totop');
+  addEventListener('scroll',function(){top.style.display=scrollY>400?'block':'none';count();});count();
+  top.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'});});
+  document.getElementById('burger').addEventListener('click',function(){document.getElementById('menu').classList.toggle('open');});
+  var en=false;document.getElementById('lang').addEventListener('click',function(){en=!en;this.textContent=en?'中文':'EN';document.documentElement.lang=en?'en':'zh-Hant-TW';
+    document.querySelectorAll('[data-en]').forEach(function(e){e.textContent=en?e.dataset.en:e.dataset.zh;});});
+})();
+</script>
+</body>
+</html>
