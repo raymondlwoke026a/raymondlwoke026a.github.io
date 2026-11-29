@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>示範大學 資訊工程學系（測試網站）</title>
+<style>
+:root{--bg:#f7f9fc;--surface:#ffffff;--text:#1b2430;--muted:#5b6675;--brand:#0b3d91;--brand2:#1f6fd1;--line:#dde3ec;--onbrand:#ffffff}
+@media (prefers-color-scheme: dark){:root{--bg:#10151d;--surface:#18202b;--text:#e8edf4;--muted:#a3afbf;--brand:#5b9bff;--brand2:#8bb8ff;--line:#2a3442;--onbrand:#0b1220}}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+a{color:var(--brand2)}
+.notice{background:#fff4ce;color:#5c4400;text-align:center;padding-block:6px;font-size:14px}
+header{background:var(--brand);color:var(--onbrand)}
+.wrap{max-width:1080px;margin-inline:auto;padding-inline:20px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px;flex-wrap:wrap}
+.logo{font-size:20px;font-weight:700;letter-spacing:1px}
+.logo small{display:block;font-size:12px;font-weight:400;opacity:.85}
+nav a{color:var(--onbrand);text-decoration:none;margin-inline-start:18px;font-size:15px}
+nav a:hover{text-decoration:underline}
+.hero{background:linear-gradient(135deg,var(--brand),var(--brand2));color:var(--onbrand);padding-block:64px}
+.hero h1{margin:0 0 8px;font-size:34px}
+.hero p{margin:0;max-width:640px;opacity:.95}
+.btn{display:inline-block;margin-block-start:20px;background:var(--onbrand);color:var(--brand);padding:10px 22px;border-radius:6px;text-decoration:none;font-weight:700}
+section{padding-block:44px}
+h2{color:var(--brand);border-inline-start:5px solid var(--brand2);padding-inline-start:12px;margin-block:0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.news{list-style:none;padding:0;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.news li{display:flex;gap:16px;padding:14px 18px;border-block-end:1px solid var(--line)}
+.news li:last-child{border-block-end:0}
+.date{color:var(--muted);min-width:96px;font-variant-numeric:tabular-nums}
+.tag{background:var(--brand2);color:var(--onbrand);font-size:12px;padding:2px 8px;border-radius:4px;align-self:center}
+footer{background:var(--surface);border-block-start:1px solid var(--line);color:var(--muted);font-size:14px;padding-block:24px}
+</style>
+</head>
+<body>
+<div class="notice">⚠ 這是公開發布可行性的測試網站，內容皆為示範資料</div>
+<header>
+  <div class="wrap top">
+    <div class="logo">資訊工程學系<small>Department of Computer Science · 示範大學</small></div>
+    <nav>
+      <a href="#about">系所簡介</a><a href="#news">最新消息</a><a href="#programs">學制課程</a><a href="#faculty">師資陣容</a><a href="#contact">聯絡我們</a>
+    </nav>
+  </div>
+</header>
+<div class="hero">
+  <div class="wrap">
+    <h1>培育兼具理論與實務的資訊人才</h1>
+    <p>本系結合人工智慧、資訊安全、雲端運算與軟體工程，提供學士、碩士與博士完整學制，並與產業密切合作。</p>
+    <a class="btn" href="#programs">了解學制課程</a>
+  </div>
+</div>
+<main>
+<section id="about"><div class="wrap">
+  <h2>系所簡介</h2>
+  <div class="grid">
+    <div class="card"><h3>教育目標</h3><p>培養具備紮實資訊基礎、創新能力與國際視野的專業人才。</p></div>
+    <div class="card"><h3>研究特色</h3><p>人工智慧、資訊安全、物聯網、雲端與高效能運算。</p></div>
+    <div class="card"><h3>產學合作</h3><p>與多家科技企業合作實習與專題，畢業即接軌產業。</p></div>
+  </div>
+</div></section>
+<section id="news"><div class="wrap">
+  <h2>最新消息</h2>
+  <ul class="news">
+    <li><span class="date">2026-11-25</span><span class="tag">招生</span><span>116 學年度碩士班甄試錄取名單公告（示範）</span></li>
+    <li><span class="date">2026-11-18</span><span class="tag">活動</span><span>AI 應用專題成果展將於系館一樓舉行（示範）</span></li>
+    <li><span class="date">2026-11-10</span><span class="tag">演講</span><span>業界講座：生成式 AI 在企業的落地實務（示範）</span></li>
+  </ul>
+</div></section>
+<section id="programs"><div class="wrap">
+  <h2>學制課程</h2>
+  <div class="grid">
+    <div class="card"><h3>學士班</h3><p>程式設計、資料結構、演算法、作業系統、計算機網路。</p></div>
+    <div class="card"><h3>碩士班</h3><p>機器學習、資訊安全、分散式系統等專業選修與論文研究。</p></div>
+    <div class="card"><h3>博士班</h3><p>前瞻研究與國際合作，培育學術與研發領導人才。</p></div>
+  </div>
+</div></section>
+<section id="faculty"><div class="wrap">
+  <h2>師資陣容</h2>
+  <div class="grid">
+    <div class="card"><h3>王○○ 教授（系主任）</h3><p>人工智慧、自然語言處理</p></div>
+    <div class="card"><h3>林○○ 副教授</h3><p>資訊安全、密碼學</p></div>
+    <div class="card"><h3>陳○○ 助理教授</h3><p>雲端運算、分散式系統</p></div>
+  </div>
+</div></section>
+</main>
+<footer id="contact"><div class="wrap">
+  示範大學 資訊工程學系｜地址：（示範地址）｜電話：（02）0000-0000｜Email：cs@example.edu.tw<br>
+  © 2026 示範大學 資訊工程學系 · 本頁為測試用途
+</div></footer>
+</body>
+</html>
