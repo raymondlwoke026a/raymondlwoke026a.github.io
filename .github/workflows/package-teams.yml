@@ -1,0 +1,65 @@
+name: Build and Publish Teams Package
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/package-teams.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download current Teams app sources
+        run: |
+          mkdir -p /tmp/teams-app
+          base='https://raw.githubusercontent.com/raymondlwoke026a/presentation-agent/main/teams-app'
+          curl -fsSL "$base/manifest.json" -o /tmp/teams-app/manifest.json
+          curl -fsSL "$base/color.png" -o /tmp/teams-app/color.png
+          curl -fsSL "$base/outline.png" -o /tmp/teams-app/outline.png
+      - name: Validate manifest and icons
+        run: |
+          python3 -m pip install --quiet jsonschema
+          curl -fsSL 'https://developer.microsoft.com/en-us/json-schemas/teams/v1.17/MicrosoftTeams.schema.json' -o /tmp/MicrosoftTeams.schema.json
+          python3 - <<'PY'
+          import json, jsonschema, struct
+          schema=json.load(open('/tmp/MicrosoftTeams.schema.json'))
+          manifest=json.load(open('/tmp/teams-app/manifest.json'))
+          errors=sorted(jsonschema.Draft4Validator(schema, format_checker=jsonschema.FormatChecker()).iter_errors(manifest), key=lambda e:list(e.path))
+          if errors:
+              raise SystemExit('\n'.join(f'{list(e.path)}: {e.message}' for e in errors))
+          for name, expected in [('color.png',(192,192)),('outline.png',(32,32))]:
+              b=open('/tmp/teams-app/'+name,'rb').read()
+              assert b[:8] == b'\x89PNG\r\n\x1a\n'
+              assert struct.unpack('>II',b[16:24]) == expected
+          assert 'packageName' not in manifest
+          assert len(manifest['developer']['name']) <= 32
+          print('Teams manifest and icons validated')
+          PY
+      - name: Build and stage package
+        run: |
+          mkdir -p presentation-agent/downloads .deployment
+          (cd /tmp/teams-app && zip -j "$GITHUB_WORKSPACE/presentation-agent/downloads/presentation-agent-teams.zip" manifest.json color.png outline.png)
+          unzip -t presentation-agent/downloads/presentation-agent-teams.zip
+          {
+            echo "run=${{ github.run_id }}"
+            echo "manifest_version=$(python3 -c \"import json; print(json.load(open('/tmp/teams-app/manifest.json'))['version'])\")"
+            echo "package_bytes=$(stat -c %s presentation-agent/downloads/presentation-agent-teams.zip)"
+            echo "package_sha256=$(sha256sum presentation-agent/downloads/presentation-agent-teams.zip | cut -d' ' -f1)"
+            echo "schema_validation=pass"
+            echo "icon_validation=pass"
+            echo "zip_validation=pass"
+          } > .deployment/teams-package-status.txt
+      - name: Commit published package
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add presentation-agent/downloads/presentation-agent-teams.zip .deployment/teams-package-status.txt
+          git commit -m 'Publish validated Teams app package' || exit 0
+          git pull --rebase origin main
+          git push origin HEAD:main
