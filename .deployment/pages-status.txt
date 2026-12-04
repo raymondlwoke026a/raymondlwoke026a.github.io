@@ -1,10 +1,7 @@
-run=47390177009
-enable_http=403
+run=47390511425
 configure=success
 deployment=success
-HTTP 403
-{
-  "message": "Resource not accessible by integration",
-  "documentation_url": "https://docs.github.com/rest/pages/pages#create-a-apiname-pages-site",
-  "status": "403"
-}
+page_url=https://raymondlwoke026a.github.io/
+verify=success
+verify_http=200
+content_check=pass
